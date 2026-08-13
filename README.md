@@ -1,4 +1,4 @@
-# 🧠 Mental Health App
+🧠 Mental Health App
 
 A web application built with Flask to support mental health and wellbeing.
 
