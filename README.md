@@ -19,7 +19,7 @@ A web application built with Flask to support mental health and wellbeing.
 
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/mental-health-app.git
+git clone https://github.com/minmon36/mental-health-app.git
 cd mental-health-app
 
 # Install dependencies
