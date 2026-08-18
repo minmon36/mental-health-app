@@ -444,7 +444,37 @@ def index():
 
 
 # ─────────────────────────────────────────────
+# HEALTH CHECK ROUTE (for UptimeRobot)
+# ─────────────────────────────────────────────
+import time as _time
+_START_TIME = _time.time()
+
+@app.route('/health', methods=['GET'])
+def health():
+    """
+    Health check endpoint for uptime monitoring services (e.g. UptimeRobot).
+    Returns HTTP 200 with a JSON body containing:
+      - status:         "ok"
+      - uptime_seconds: seconds since the server started
+      - model_accuracy: accuracy of the trained ML model (%)
+      - timestamp:      current UTC ISO-8601 timestamp
+    UptimeRobot setup:
+      Monitor Type : HTTP(s) - Keyword
+      URL          : https://<your-domain>/health
+      Keyword      : "ok"
+    """
+    from datetime import datetime, timezone
+    return jsonify({
+        'status':          'ok',
+        'uptime_seconds':  round(_time.time() - _START_TIME, 2),
+        'model_accuracy':  MODEL_ACCURACY,
+        'timestamp':       datetime.now(timezone.utc).isoformat()
+    }), 200
+
+
+# ─────────────────────────────────────────────
 # ENTRY POINT
 # ─────────────────────────────────────────────
 if __name__ == '__main__':
     app.run(debug=True, host='127.0.0.1', port=5000)
+
